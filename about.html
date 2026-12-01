@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · Lucia Jović</title>
+<meta name="description" content="Lucia Jović, computer engineering student in Rijeka: education, experience and skills.">
+<script>
+  // Set the theme before the page paints, so it never flashes the wrong colours.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('mode'); } catch (e) {}
+    if (!t) { try { t = sessionStorage.getItem('mode'); } catch (e) {} }
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.mode = t;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@400;500;600&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">lucia<b>.</b>jovic</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">home</a>
+      <a href="about.html" aria-current="page">about</a>
+    </nav>
+    <button class="theme" type="button"><i></i><span>dark</span></button>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+    <div class="about-head">
+      <div class="head-text">
+        <div class="head-row rise" style="--i:1">
+          <h1>About</h1>
+          <nav class="switch" data-on="tech" aria-label="Page version">
+            <span class="pill" aria-hidden="true"></span>
+            <span aria-current="page">tech</span>
+            <a href="personal.html">personal</a>
+          </nav>
+        </div>
+        <p class="tagline rise" style="--i:2"><span>computer engineering</span><span>databases</span><span>web</span></p>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="lead rise" style="--i:3">
+        <p>I'm Lucia, a <strong>computer engineering student at the Faculty of Engineering in Rijeka</strong>, currently finishing the second year of my master's.</p>
+        <p>I'm drawn to things people can see and use: <strong>the web and databases</strong>. My first project that someone actually used was a point-of-sale system I built during an internship, and at Erste Bank I learned what working with data looks like when there's a lot of it and it has to be right.</p>
+        <p>On weekends I'm a <strong>football referee</strong>. Refereeing taught me to make a call in a second, stand behind it, and stay calm when everyone around me is loud. I bring that into teamwork too.</p>
+      </div>
+
+      <section class="rise" style="--i:4">
+        <div class="sec-title"><h2>Education</h2></div>
+        <div class="entries">
+          <div class="entry">
+            <h3>MSc in Computer Engineering</h3><span class="when"><span class="todo">20??</span>&ndash;now</span>
+            <div class="org">Faculty of Engineering, University of Rijeka</div>
+            <ul><li>Finishing my second year, track: <span class="todo">your track</span>.</li><li><span class="todo">favourite courses or thesis topic</span></li></ul>
+          </div>
+          <div class="entry">
+            <h3>BSc in Computer Engineering</h3><span class="when">2021&ndash;<span class="todo">20??</span></span>
+            <div class="org">Faculty of Engineering, University of Rijeka</div>
+            <ul><li><span class="todo">bachelor thesis topic</span></li></ul>
+          </div>
+          <div class="entry">
+            <h3>Classical Gymnasium</h3><span class="when">2017&ndash;2021</span>
+            <div class="org">Salesian Classical Gymnasium, Rijeka</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rise" style="--i:5">
+        <div class="sec-title"><h2>Experience</h2></div>
+        <div class="entries">
+          <div class="entry">
+            <h3>Summer Intern, DigiLab</h3><span class="when">2024</span>
+            <div class="org">Erste&amp;Steiermärkische Bank, Rijeka</div>
+            <p>Worked with Excel and databases in the cash and device management department, and with the other interns took a team project from a given topic to analysis and an implementation plan.</p>
+          </div>
+          <div class="entry">
+            <h3>Intern</h3><span class="when">2023</span>
+            <div class="org">Login d.o.o., Rijeka</div>
+            <p>Built a small point-of-sale system in HTML and JavaScript.</p>
+          </div>
+          <div class="entry">
+            <h3>Waitress, seasonal</h3><span class="when">2022&ndash;<span class="todo">?</span></span>
+            <div class="org">Odmoree Camping &amp; Hostel, Zadar</div>
+            <p>Summers at the campsite caf&eacute;: lots of people, lots of languages and lots of patience.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rise" style="--i:6">
+        <div class="sec-title"><h2>Skills</h2></div>
+        <div class="skills">
+          <div><h3>Focus</h3><ul><li>Web development</li><li>Databases and SQL</li><li>Data analysis and organisation</li></ul></div>
+          <div><h3>Toolbox</h3><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>MySQL</span><span>C</span><span>Java</span><span class="b">Excel</span><span class="b">Git</span></div></div>
+        </div>
+      </section>
+
+      <section class="contact rise" style="--i:7">
+        <div class="sec-title"><h2>Get in touch</h2></div>
+        <p>Have an internship, a job or a project where I'd fit in? Write to me. And if you see me on the pitch, say hi after the match, not during it.</p>
+        <div class="links">
+          <a class="cv" href="#">CV (PDF)</a>
+          <a href="#">email</a>
+          <a href="https://www.linkedin.com/in/lucia-jovic-548aa3210/">LinkedIn</a>
+          <a href="https://github.com/ljovic">GitHub</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Lucia Jović &middot; Rijeka, HR</span>
+    <span><a href="https://github.com/ljovic">github</a> &middot; <a href="https://www.linkedin.com/in/lucia-jovic-548aa3210/">linkedin</a></span>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

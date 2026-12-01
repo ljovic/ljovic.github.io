@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucia Jović</title>
+<meta name="description" content="Personal site of Lucia Jović: computer engineering, projects and sport.">
+<script>
+  // Set the theme before the page paints, so it never flashes the wrong colours.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('mode'); } catch (e) {}
+    if (!t) { try { t = sessionStorage.getItem('mode'); } catch (e) {} }
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.mode = t;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@400;500;600&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">lucia<b>.</b>jovic</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">home</a>
+      <a href="about.html">about</a>
+    </nav>
+    <button class="theme" type="button"><i></i><span>dark</span></button>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+    <div class="hero rise">
+      <div class="photo"><img src="img/lucia-tech.png" alt="Lucia Jović" width="250" height="250"></div>
+      <div class="who">
+        <h1>Lucia Jović</h1>
+        <p class="tagline"><span>computer engineering</span><span>football referee</span><span>Rijeka</span></p>
+        <p>Computer engineering student who loves the web, databases and any sport someone invites her to.</p>
+      </div>
+      <div class="now"><span class="note">right now&hellip;</span><ul><li>finishing the 2nd year of my master's</li><li>refereeing: 4. NL NS Rijeka, 1. ŽNL and 2. ŽNL</li></ul></div>
+    </div>
+
+    <div class="content">
+      <section class="rise" style="--i:2">
+        <div class="sec-title"><h2>Projects</h2></div>
+        <div class="folders">
+          <div class="folder" data-tab="2023 · internship"><h3>Point-of-sale system</h3><p>A small POS system built during my internship at Login d.o.o.</p><div class="meta">HTML &middot; JavaScript</div></div>
+          <div class="folder" data-tab="2024 · internship"><h3>DigiLab team project</h3><p>From a given topic to analysis and a plan, with a team of interns at Erste Bank.</p><div class="meta">analysis &middot; Excel &middot; databases</div></div>
+        </div>
+      </section>
+
+      <section class="rise" style="--i:3">
+        <div class="sec-title"><h2>Sport</h2></div>
+        <div class="polaroids">
+          <figure class="pol" style="--r:-3deg"><img src="img/yellow-card.jpg" alt="Lucia showing a yellow card" loading="lazy"><figcaption class="note">on the pitch</figcaption></figure>
+          <figure class="pol" style="--r:2deg"><img src="img/playing.jpg" alt="Lucia playing football" loading="lazy"><figcaption class="note">number 2</figcaption></figure>
+          <figure class="pol" style="--r:-1deg"><img src="img/ref-crew.jpg" alt="Lucia with fellow referees" loading="lazy"><figcaption class="note">the crew</figcaption></figure>
+        </div>
+        <a class="more" href="personal.html">more about sport &rarr;</a>
+      </section>
+
+      <section class="rise" style="--i:4">
+        <div class="sec-title"><h2>About</h2></div>
+        <div class="lead"><p>Education, experience, skills, and everything outside of uni.</p></div>
+        <a class="more" href="about.html">read more &rarr;</a>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Lucia Jović &middot; Rijeka, HR</span>
+    <span><a href="https://github.com/ljovic">github</a> &middot; <a href="https://www.linkedin.com/in/lucia-jovic-548aa3210/">linkedin</a></span>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

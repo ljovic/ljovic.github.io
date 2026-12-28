@@ -9,7 +9,7 @@
   --muted: #6a5646;
   --faint: #95816f;
   --line: #e4ddd5;
-  --rule: #e1edf7;               /* crte bilježnice */
+  --rule: rgba(169, 210, 240, .3); /* crte bilježnice */
   --margin: rgba(139, 94, 60, .22); /* smeđa margina */
   --accent: #8b5e3c;             /* smeđa */
   --accent-soft: rgba(139, 94, 60, .1);
@@ -18,10 +18,10 @@
   --kraft: #c9a682;
   --kraft-ink: #2b1e15;
 
-  --f-display: "Bricolage Grotesque", "Outfit", system-ui, sans-serif;
-  --f-body: "Outfit", system-ui, sans-serif;
-  --f-mono: "DM Mono", ui-monospace, monospace;
-  --f-hand: "Caveat", cursive;
+  --f-display: "Fraunces", Georgia, serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --f-hand: var(--f-display);
   color-scheme: light;
 }
 
@@ -56,7 +56,7 @@ body {
     linear-gradient(var(--rule) 1px, transparent 1px);
   background-size: 100% 30px, 100% 30px;
   color: var(--ink);
-  font: 400 17px/1.7 var(--f-body);
+  font: 400 16px/1.65 var(--f-body);
   -webkit-font-smoothing: antialiased;
   transition: background-color .3s, color .3s;
 }
@@ -91,15 +91,17 @@ img { max-width: 100%; height: auto; display: block; }
 .logo { font: 700 19px/1 var(--f-display); text-decoration: none; letter-spacing: -.01em; }
 .logo b { color: var(--accent); }
 .nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
-.nav a { text-decoration: none; color: var(--muted); padding-bottom: 2px; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+.nav a { white-space: nowrap; text-decoration: none; color: var(--muted); padding-bottom: 2px; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); border-color: var(--blue); }
 .theme {
-  border: 1px solid var(--line); background: var(--raised); color: var(--muted);
-  font: 500 12px/1 var(--f-mono); padding: 7px 10px; border-radius: 999px; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: none; color: var(--muted); padding: 6px; border-radius: 50%; cursor: pointer;
+  flex: none; display: inline-grid; place-items: center; transition: color .2s, background .2s;
 }
-.theme:hover { color: var(--ink); border-color: var(--accent); }
-.theme i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: inset -3px -2px 0 0 var(--blue); }
+.theme:hover { color: var(--ink); background: var(--raised); }
+.theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun, [data-mode="dark"] .theme .moon { display: none; }
+[data-mode="dark"] .theme .sun { display: block; }
 
 main { padding-block: 56px 40px; }
 
@@ -125,31 +127,25 @@ main { padding-block: 56px 40px; }
 .photo.alt::before { transform: rotate(-4deg); }
 
 .head-text { flex: 1; min-width: 0; }
-.head-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.head-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: space-between; }
 h1 { font: 800 clamp(40px, 7vw, 58px)/1 var(--f-display); letter-spacing: -.035em; margin: 0; }
 .tagline { font: 500 12.5px/1.5 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 14px 0 0; }
 .tagline span { white-space: nowrap; display: inline-block; }
 .tagline span:not(:last-child)::after { content: "·"; margin: 0 .6em; color: var(--accent); }
 
-/* prekidač tech / osobno: smeđa "pilula" klizi između stranica */
+/* prekidač tech / osobno: dva spojena gumba (bez klizanja), aktivni je ispunjen */
 .switch {
-  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--ink); border-radius: 999px; padding: 3px;
+  display: inline-flex; margin-left: auto; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden;
   font: 500 12px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .1em;
-  view-transition-name: prekidac;
 }
-.switch a, .switch span { position: relative; z-index: 1; padding: 8px 16px; text-align: center; text-decoration: none; border-radius: 999px; color: var(--muted); }
-.switch a:hover { color: var(--ink); }
-.switch [aria-current] { color: var(--bg); }
-.switch .pill {
-  position: absolute; z-index: 0; top: 3px; bottom: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink);
-  view-transition-name: pilula;
-}
-.switch[data-on="tech"] .pill { left: 3px; }
-.switch[data-on="personal"] .pill { left: 50%; }
+.switch a, .switch span { padding: 9px 16px; text-align: center; text-decoration: none; color: var(--ink); background: var(--raised); }
+.switch > * + * { border-left: 1px solid var(--ink); }
+.switch a { cursor: pointer; transition: background .15s; }
+.switch a:hover { background: var(--blue-soft); }
+.switch [aria-current] { background: var(--ink); color: var(--bg); cursor: default; }
 
 /* ---------- tekst ---------- */
-.lead p { margin: 0 0 1.1em; max-width: 62ch; color: var(--muted); }
+.lead p { margin: 0 0 1.1em; color: var(--muted); }
 .lead strong { color: var(--ink); font-weight: 600; background: linear-gradient(transparent 62%, var(--blue-soft) 62%); }
 
 section { margin-top: 64px; }
@@ -164,7 +160,7 @@ section { margin-top: 64px; }
 .entry h3 { font: 600 19px/1.3 var(--f-display); margin: 0; letter-spacing: -.01em; }
 .entry .when { font: 500 13px/1.9 var(--f-mono); color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .entry .org { grid-column: 1 / -1; color: var(--accent); font-size: 15px; font-weight: 500; margin: 2px 0 6px; }
-.entry p, .entry ul { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
+.entry p, .entry ul { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 16px; }
 .entry ul { list-style: none; padding: 0; }
 .entry li { position: relative; padding-left: 18px; }
 .entry li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -194,7 +190,7 @@ section { margin-top: 64px; }
 .lang dd { margin: 0; color: var(--muted); }
 
 /* kontakt */
-.contact p { color: var(--muted); max-width: 58ch; margin: 0 0 18px; }
+.contact p { color: var(--muted); margin: 0 0 18px; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; }
 .links a { font: 500 13px/1 var(--f-mono); text-decoration: none; border: 1px solid var(--ink); padding: 10px 14px; border-radius: 6px; transition: background .15s, color .15s, transform .15s; }
 .links a:hover { background: var(--ink); color: var(--bg); transform: translateY(-2px); }
@@ -251,7 +247,7 @@ footer.foot a:hover { color: var(--ink); }
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
 ::view-transition-old(sadrzaj) { animation: vt-out .18s ease-in both; }
 ::view-transition-new(sadrzaj) { animation: vt-in .32s cubic-bezier(.2, .7, .2, 1) .06s both; }
-::view-transition-group(pilula), ::view-transition-group(foto) { animation-duration: .38s; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
+::view-transition-group(foto) { animation-duration: .38s; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
 
 
 /* ---------- personal: nogometni teren umjesto bilježnice ---------- */
@@ -316,8 +312,38 @@ body.pitch main, body.pitch .foot { position: relative; }
 .sport-meta span { white-space: nowrap; }
 .pol:not(:has(figcaption)) { padding-bottom: 26px; }
 /* language switch EN / HR */
-.langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--raised); font: 500 12px/1 var(--f-mono); overflow: hidden; }
+.langs { flex: none; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--raised); font: 500 12px/1 var(--f-mono); overflow: hidden; }
 .langs a, .langs span { padding: 7px 9px; text-decoration: none; color: var(--muted); }
 .langs span { background: var(--blue-soft); color: var(--ink); }
 .langs a:hover { color: var(--ink); }
-@media (max-width: 480px) { .top .wrap { gap: 12px; } .nav { gap: 14px; } .theme span { display: none; } }
+@media (max-width: 480px) { .top .wrap { gap: 12px; } .nav { gap: 14px; } }
+@media (max-width: 400px) {
+  .top .wrap { gap: 8px; }
+  .logo { font-size: 17px; }
+  .nav { gap: 10px; font-size: 14px; }
+  .langs a, .langs span { padding: 6px 7px; }
+  .theme { padding: 4px; }
+}
+
+/* ---------- izgled "mješavina" (2026-12-28): topli naslovi, mirniji ukrasi ---------- */
+body { font-size: 16px; line-height: 1.65; }
+h1, .sec-title h2, .logo, .folder h3, .sport h3, .stamp b { font-weight: 600; letter-spacing: -.015em; }
+.note { font-style: italic; font-weight: 400; font-size: 17px; }
+.hero { background-image: none; }
+.folder { border-color: var(--line); }
+/* profilna: ravna, bez bijelog okvira, traka ostaje */
+.photo, .photo.alt { rotate: 0deg; padding: 0; background: none; box-shadow: 0 4px 14px rgba(43, 30, 21, .16); border-radius: 6px; }
+.photo img { border-radius: 6px; }
+.photo:hover { scale: 1.02; }
+/* trenutno: kao u ozbiljnoj */
+.now { background: none; color: inherit; box-shadow: none; transform: none; border-left: 2px solid currentColor; padding: 4px 0 4px 16px; margin-left: 0; }
+.now .note { color: inherit; font-size: 18px; }
+/* fotke dolje: nakrivljene kao u toploj, ali tanki okvir umjesto polaroida */
+.pol, .pol:not(:has(figcaption)) { background: none; padding: 0; box-shadow: none; }
+.pol img { border: 3px solid var(--raised); border-radius: 4px; box-shadow: 0 3px 10px rgba(43, 30, 21, .16); }
+.pol .note { font-size: 15px; padding: 6px 0 2px; color: var(--muted); }
+
+/* naslovnica: kao u ozbiljnoj, bez kraft papira i trake */
+.hero { background: none; color: var(--ink); padding: 8px 0 32px; border-radius: 0; border-bottom: 1px solid var(--line); }
+.hero .photo::before { display: none; }
+.now .note { color: var(--accent); }

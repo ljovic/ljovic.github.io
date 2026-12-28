@@ -15,7 +15,6 @@
     if (!btn) return;
     var dark = root.dataset.mode === 'dark';
     var hr = root.lang === 'hr';
-    btn.querySelector('span').textContent = dark ? (hr ? 'svijetlo' : 'light') : (hr ? 'tamno' : 'dark');
     btn.setAttribute('aria-label', hr
       ? (dark ? 'Prebaci na svijetlu temu' : 'Prebaci na tamnu temu')
       : (dark ? 'Switch to light theme' : 'Switch to dark theme'));

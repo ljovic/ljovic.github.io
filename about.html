@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About · Lucia Jović</title>
-<meta name="description" content="Lucia Jović, computer engineering student in Rijeka: education, experience and skills.">
+<title>Lucia Jović</title>
+<meta name="description" content="Lucia Jović, master's student in Computing in Rijeka: experience, education and skills.">
 <script>
   // Set the theme before the page paints, so it never flashes the wrong colours.
   (function () {
@@ -19,6 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@400;500;600&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="alternate" hreflang="en" href="https://ljovic.github.io/about.html">
+<link rel="alternate" hreflang="hr" href="https://ljovic.github.io/hr/about.html">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -29,6 +31,7 @@
       <a href="index.html">home</a>
       <a href="about.html" aria-current="page">about</a>
     </nav>
+    <nav class="langs" aria-label="Language"><span aria-current="true">EN</span><a href="hr/about.html" hreflang="hr" lang="hr">HR</a></nav>
     <button class="theme" type="button"><i></i><span>dark</span></button>
   </div>
 </header>
@@ -36,6 +39,7 @@
 <main id="content">
   <div class="wrap">
     <div class="about-head">
+      <figure class="photo rise" style="--i:0"><img src="img/lucia.jpg" alt="Lucia Jović" width="350" height="350"></figure>
       <div class="head-text">
         <div class="head-row rise" style="--i:1">
           <h1>About</h1>
@@ -45,54 +49,60 @@
             <a href="personal.html">personal</a>
           </nav>
         </div>
-        <p class="tagline rise" style="--i:2"><span>computer engineering</span><span>databases</span><span>web</span></p>
+        <p class="tagline rise" style="--i:2"><span>computer systems</span><span>networks</span><span>Linux</span></p>
       </div>
     </div>
 
     <div class="content">
       <div class="lead rise" style="--i:3">
-        <p>I'm Lucia, a <strong>computer engineering student at the Faculty of Engineering in Rijeka</strong>, currently finishing the second year of my master's.</p>
-        <p>I'm drawn to things people can see and use: <strong>the web and databases</strong>. My first project that someone actually used was a point-of-sale system I built during an internship, and at Erste Bank I learned what working with data looks like when there's a lot of it and it has to be right.</p>
-        <p>On weekends I'm a <strong>football referee</strong>. Refereeing taught me to make a call in a second, stand behind it, and stay calm when everyone around me is loud. I bring that into teamwork too.</p>
+        <p>I'm Lucia, a <strong>second-year master's student in Computing</strong> (Computer Systems track) at the Faculty of Engineering in Rijeka.</p>
+        <p>For the last two years I've worked at <strong>E-Glas</strong>, a company that builds assistive technology, on everything from Raspberry Pi devices to customer support. Lately I'm most drawn to <strong>computer networks</strong>: my internship at HOPS had me setting up a network both in Cisco Packet Tracer and on real equipment.</p>
+        <p>On weekends I'm a <strong>football referee</strong>. Refereeing taught me to make a quick decision, make it right, and stay calm when everyone around me is loud.</p>
       </div>
 
       <section class="rise" style="--i:4">
-        <div class="sec-title"><h2>Education</h2></div>
-        <div class="entries">
-          <div class="entry">
-            <h3>MSc in Computer Engineering</h3><span class="when"><span class="todo">20??</span>&ndash;now</span>
-            <div class="org">Faculty of Engineering, University of Rijeka</div>
-            <ul><li>Finishing my second year, track: <span class="todo">your track</span>.</li><li><span class="todo">favourite courses or thesis topic</span></li></ul>
-          </div>
-          <div class="entry">
-            <h3>BSc in Computer Engineering</h3><span class="when">2021&ndash;<span class="todo">20??</span></span>
-            <div class="org">Faculty of Engineering, University of Rijeka</div>
-            <ul><li><span class="todo">bachelor thesis topic</span></li></ul>
-          </div>
-          <div class="entry">
-            <h3>Classical Gymnasium</h3><span class="when">2017&ndash;2021</span>
-            <div class="org">Salesian Classical Gymnasium, Rijeka</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="rise" style="--i:5">
         <div class="sec-title"><h2>Experience</h2></div>
         <div class="entries">
           <div class="entry">
+            <h3>Technical Associate</h3><span class="when">2024&ndash;2026</span>
+            <div class="org"><a href="https://eglas.hr/">E-Glas</a>, assistive technology</div>
+            <ul>
+              <li>Built automatic Bluetooth headphone connection and infrared control from a tablet for SENcastle, a Raspberry Pi device running Linux</li>
+              <li>Wrote German-language database seeders for Kokolingo, a digital speech therapy tool</li>
+              <li>Wrote automation scripts in Python and Bash, debugged issues and helped with device testing and manufacturing</li>
+              <li>Helped customers with problems and set up tablets and devices before delivery</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <h3>Student Intern, Computer Networks</h3><span class="when">2026</span>
+            <div class="org"><a href="https://www.hops.hr/">HOPS</a>, Croatian Transmission System Operator</div>
+            <p>Two-month university placement in the infrastructure and security department, Rijeka transmission area. Worked on a networking project in Cisco Packet Tracer and on physical network equipment, including basic firewall configuration.</p>
+          </div>
+          <div class="entry">
             <h3>Summer Intern, DigiLab</h3><span class="when">2024</span>
             <div class="org">Erste&amp;Steiermärkische Bank, Rijeka</div>
-            <p>Worked with Excel and databases in the cash and device management department, and with the other interns took a team project from a given topic to analysis and an implementation plan.</p>
+            <p>Worked with Excel and databases in the cash and device management department. With other interns I analysed, planned and presented a team project, and our team finished second.</p>
           </div>
           <div class="entry">
             <h3>Intern</h3><span class="when">2023</span>
             <div class="org">Login d.o.o., Rijeka</div>
             <p>Built a small point-of-sale system in HTML and JavaScript.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="rise" style="--i:5">
+        <div class="sec-title"><h2>Education</h2></div>
+        <div class="entries">
           <div class="entry">
-            <h3>Waitress, seasonal</h3><span class="when">2022&ndash;<span class="todo">?</span></span>
-            <div class="org">Odmoree Camping &amp; Hostel, Zadar</div>
-            <p>Summers at the campsite caf&eacute;: lots of people, lots of languages and lots of patience.</p>
+            <h3>MSc in Computing</h3><span class="when">2025&ndash;now</span>
+            <div class="org">Faculty of Engineering, University of Rijeka</div>
+            <p>Second year, Computer Systems track.</p>
+          </div>
+          <div class="entry">
+            <h3>BSc in Computing</h3><span class="when">2021&ndash;2025</span>
+            <div class="org">Faculty of Engineering, University of Rijeka</div>
+            <p>Thesis: <a href="https://zir.nsk.hr/object/riteh:5013">Design and prototype of a blockchain-based anti-doping control system</a>. I built the prototype in a Linux environment (WSL), with a simple GUI to show how it works.</p>
           </div>
         </div>
       </section>
@@ -100,17 +110,27 @@
       <section class="rise" style="--i:6">
         <div class="sec-title"><h2>Skills</h2></div>
         <div class="skills">
-          <div><h3>Focus</h3><ul><li>Web development</li><li>Databases and SQL</li><li>Data analysis and organisation</li></ul></div>
-          <div><h3>Toolbox</h3><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>MySQL</span><span>C</span><span>Java</span><span class="b">Excel</span><span class="b">Git</span></div></div>
+          <div><h3>Focus</h3><ul><li>Computer networks</li><li>Linux and embedded devices</li><li>Databases</li></ul></div>
+          <div><h3>Toolbox</h3><div class="chips"><span>Python</span><span>Bash</span><span>C</span><span>Java</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>MySQL</span><span class="b">Cisco Packet Tracer</span><span class="b">VLANs</span><span class="b">routing</span><span class="b">ACLs</span><span class="b">NAT</span><span class="b">firewall basics</span><span>Linux</span><span>Raspberry Pi</span><span>Bluetooth</span></div></div>
+        </div>
+      </section>
+
+      <section class="rise" style="--i:7">
+        <div class="sec-title"><h2>Languages</h2></div>
+        <div class="lang">
+          <div class="stamp"><div><b>C1</b>CAMBRIDGE<br>2021</div></div>
+          <dl><dt>English</dt><dd>C1, Cambridge Advanced (listening and speaking at C2)</dd><dt>German</dt><dd>B1 reading and listening, A2 speaking</dd><dt>Croatian</dt><dd>native</dd></dl>
         </div>
       </section>
 
       <section class="contact rise" style="--i:7">
         <div class="sec-title"><h2>Get in touch</h2></div>
-        <p>Have an internship, a job or a project where I'd fit in? Write to me. And if you see me on the pitch, say hi after the match, not during it.</p>
+        <p>Have an internship, a job or a project where I'd fit in?<br>
+        Write to me at <strong>joviclucia01@gmail.com</strong>.<br>
+        And if you see me near a pitch, feel free to say hi!</p>
         <div class="links">
-          <a class="cv" href="#">CV (PDF)</a>
-          <a href="#">email</a>
+          <a class="cv" href="files/Lucia_Jovic_CV.pdf">CV (PDF)</a>
+          <a href="mailto:joviclucia01@gmail.com">email</a>
           <a href="https://www.linkedin.com/in/lucia-jovic-548aa3210/">LinkedIn</a>
           <a href="https://github.com/ljovic">GitHub</a>
         </div>

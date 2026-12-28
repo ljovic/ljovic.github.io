@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Personal · Lucia Jović</title>
+<title>Lucia Jović</title>
 <meta name="description" content="Lucia Jović off the keyboard: football refereeing, padel, hiking and volunteering.">
 <script>
   // Set the theme before the page paints, so it never flashes the wrong colours.
@@ -19,6 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@400;500;600&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="alternate" hreflang="en" href="https://ljovic.github.io/personal.html">
+<link rel="alternate" hreflang="hr" href="https://ljovic.github.io/hr/personal.html">
 </head>
 <body class="pitch">
 <svg class="pitch-lines" viewBox="0 0 680 1050" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
@@ -44,6 +46,7 @@
       <a href="index.html">home</a>
       <a href="about.html" aria-current="page">about</a>
     </nav>
+    <nav class="langs" aria-label="Language"><span aria-current="true">EN</span><a href="hr/personal.html" hreflang="hr" lang="hr">HR</a></nav>
     <button class="theme" type="button"><i></i><span>dark</span></button>
   </div>
 </header>
@@ -51,6 +54,7 @@
 <main id="content">
   <div class="wrap">
     <div class="about-head">
+      <figure class="photo alt rise" style="--i:0"><img src="img/yellow-card.jpg" alt="Lucia refereeing, showing a yellow card" width="760" height="660" style="object-position:40% 30%"></figure>
       <div class="head-text">
         <div class="head-row rise" style="--i:1">
           <h1>About</h1>
@@ -60,57 +64,64 @@
             <span aria-current="page">personal</span>
           </nav>
         </div>
-        <p class="tagline rise" style="--i:2"><span>referee</span><span>padel</span><span>mountains</span></p>
+        <p class="tagline rise" style="--i:2"><span>referee</span><span>mountains</span><span>padel and tennis</span></p>
       </div>
     </div>
 
     <div class="content">
       <div class="lead rise" style="--i:3">
         <p>No r&eacute;sum&eacute; here. I'm Lucia from Rijeka, and I'm happiest when I'm <strong>on the move</strong>: on the pitch with a whistle, on a padel court, or somewhere on a trail heading for the top.</p>
-        <p>If there's a sport someone can invite me to, I'll probably say yes. <span class="todo">add a sentence or two about yourself</span></p>
+        <p>If there's a sport someone can invite me to, I'll probably say yes. The rest of my free time goes to friends and family.</p>
       </div>
 
       <section class="rise" style="--i:4">
         <div class="sec-title"><h2>Hobbies</h2></div>
-        <div class="feature">
-          <div>
-            <span class="tag">main thing</span>
-            <h3>Football refereeing</h3>
-            <p>I referee matches for the Rijeka Football Association. <span class="todo">since when, and what do you love about it?</span></p>
-            <div class="leagues"><span>4. NL NS Rijeka</span><span>1. ŽNL</span><span>2. ŽNL</span></div>
+        <div class="sports">
+          <article class="sport">
+            <img class="sport-cover" src="img/ref-crew-women.jpg" alt="Lucia with three fellow referees before a youth match" width="1200" height="900" loading="lazy" style="object-position:50% 40%">
+            <div class="sport-body">
+              <h3>Football refereeing</h3>
+              <p>Over 100 matches, 25+ at senior level. I love the pressure and the adrenaline of fast decisions that also have to be right.</p>
+              <p class="sport-meta"><span>4. NL NS Rijeka</span> · <span>1. ŽNL</span> · <span>2. ŽNL</span></p>
+              <button class="sport-more" type="button" aria-expanded="false" aria-controls="set-ref">photos</button>
+            </div>
+          </article>
+          <article class="sport">
+            <img class="sport-cover" src="img/hike-sunset.jpg" alt="Sunset over the sea and islands, seen from Velebit" width="900" height="675" loading="lazy" style="object-position:50% 60%">
+            <div class="sport-body">
+              <h3>Hiking</h3>
+              <p>Latest adventure: <a href="https://www.highlanderadventure.com/en-us/velebit" target="_blank" rel="noopener">HIGHLANDER Velebit 2026</a>, three days across Velebit with a backpack.</p>
+              <button class="sport-more" type="button" aria-expanded="false" aria-controls="set-hike">photos</button>
+            </div>
+          </article>
+          <article class="sport">
+            <div class="sport-cover court" aria-hidden="true"><span class="ball"></span></div>
+            <div class="sport-body">
+              <h3>Padel and tennis</h3>
+              <p>Just for fun, whenever I get the chance. A good way to switch off after uni and work.</p>
+            </div>
+          </article>
+        </div>
+        <div class="sport-sets">
+          <div class="polaroids sport-set" id="set-ref">
+            <figure class="pol" style="--r:-2deg"><img src="img/yellow-card.jpg" alt="Lucia showing a yellow card" loading="lazy"></figure>
+            <figure class="pol" style="--r:-3deg"><img src="img/ref-crew.jpg" alt="Lucia with two fellow referees before a night match" loading="lazy"></figure>
+            <figure class="pol" style="--r:2deg"><img src="img/refereeing-youth.jpg" alt="Lucia refereeing a youth girls' match" loading="lazy"></figure>
+            <figure class="pol wide" style="--r:1deg"><img src="img/training-night.jpg" alt="Lucia with fellow referees and instructors after a night training" loading="lazy"></figure>
           </div>
-          <div class="card-cards"><span class="ref-card y" aria-hidden="true"></span><span class="ref-card r" aria-hidden="true"></span><figure class="snap"><img src="img/yellow-card.jpg" alt="Lucia showing a yellow card" width="760" height="660" loading="lazy"></figure></div>
-        </div>
-        <div class="hobbies">
-          <div class="hobby"><img class="hobby-img" src="img/playing.jpg" alt="Lucia playing football, number 2" width="700" height="700" loading="lazy"><h3>Football</h3><p>The game I know best, from both sides of the whistle. <span class="todo">do you play too?</span></p></div>
-          <div class="hobby"><h3>Padel</h3><p><span class="todo">where and how often do you play?</span></p></div>
-          <div class="hobby"><h3>Hiking</h3><p><span class="todo">favourite peak or trail?</span></p></div>
-        </div>
-      </section>
-
-      <section class="rise" style="--i:5">
-        <div class="sec-title"><h2>From the pitch</h2></div>
-        <div class="polaroids">
-          <figure class="pol" style="--r:-3deg"><img src="img/ref-crew.jpg" alt="Lucia with two fellow referees before a night match" loading="lazy"><figcaption class="note">the crew</figcaption></figure>
-          <figure class="pol" style="--r:2deg"><img src="img/refereeing-youth.jpg" alt="Lucia refereeing a youth girls' match" loading="lazy"><figcaption class="note">youth league</figcaption></figure>
-          <figure class="pol" style="--r:-1.5deg"><img src="img/team-trophy.jpg" alt="Lucia's football team with a trophy" loading="lazy"><figcaption class="note">trophy day</figcaption></figure>
-          <figure class="pol wide" style="--r:1deg"><img src="img/training-night.jpg" alt="Lucia with fellow referees and instructors after a night training" loading="lazy"><figcaption class="note">training night</figcaption></figure>
+          <div class="polaroids sport-set" id="set-hike">
+            <figure class="pol" style="--r:2deg"><img src="img/hike-start.jpg" alt="Lucia and a fellow hiker at the HIGHLANDER Velebit start" loading="lazy" style="object-position:50% 55%"></figure>
+            <figure class="pol" style="--r:-2.5deg"><img src="img/hike-trail.jpg" alt="Lucia and a fellow hiker with backpacks on a Velebit trail" loading="lazy" style="object-position:50% 50%"></figure>
+            <figure class="pol" style="--r:1.5deg"><img src="img/hike-camp.jpg" alt="A hiking mug in front of tents at camp" loading="lazy" style="object-position:50% 70%"></figure>
+            <figure class="pol wide" style="--r:-1deg"><img src="img/hike-rocks.jpg" alt="Hikers walking through the limestone rocks of Velebit" loading="lazy" style="object-position:50% 70%"></figure>
+          </div>
         </div>
       </section>
 
       <section class="rise" style="--i:6">
         <div class="sec-title"><h2>Volunteering</h2></div>
         <div class="entries">
-          <div class="entry"><h3>Salesian youth leader and tutor</h3><span class="when">2017&ndash;now</span><div class="org">Salesian Oratory, Rijeka</div><p>Workshops, camps and hangouts with kids and teenagers, and since 2022 tutoring for primary and secondary school students.</p></div>
-          <div class="entry"><h3>Children's activity leader</h3><span class="when">2016&ndash;2020</span><div class="org">Nova Eva Association, Rijeka</div><p>About 675 hours over four years: sports and creative workshops, homework help, and running the association's website.</p></div>
-        </div>
-      </section>
-
-      <section class="rise" style="--i:7">
-        <div class="sec-title"><h2>Languages</h2></div>
-        <div class="lang">
-          <div class="stamp"><div><b>C1</b>CAMBRIDGE<br>2021</div></div>
-          <dl><dt>English</dt><dd>C1, Cambridge Advanced (score 193)</dd><dt>German</dt><dd>B1</dd><dt>Croatian</dt><dd>native</dd></dl>
+          <div class="entry"><h3>Youth volunteer and tutor</h3><span class="when">2017&ndash;2025</span><div class="org">Salesian Oratory, Rijeka</div><p>Workshops and camps for children and teenagers, IT lessons, the association's website, and tutoring for primary and secondary school students.</p></div>
         </div>
       </section>
 
@@ -118,8 +129,7 @@
         <div class="sec-title"><h2>Say hello</h2></div>
         <p>For a game of padel, a hike, or just a chat about sport.</p>
         <div class="links">
-          <a class="cv" href="#">CV (PDF)</a>
-          <a href="#">email</a>
+          <a href="mailto:joviclucia01@gmail.com">email</a>
           <a href="https://www.linkedin.com/in/lucia-jovic-548aa3210/">LinkedIn</a>
           <a href="https://github.com/ljovic">GitHub</a>
         </div>

@@ -128,8 +128,8 @@ main { padding-block: 56px 40px; }
 .head-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 h1 { font: 800 clamp(40px, 7vw, 58px)/1 var(--f-display); letter-spacing: -.035em; margin: 0; }
 .tagline { font: 500 12.5px/1.5 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 14px 0 0; }
-.tagline span { white-space: nowrap; }
-.tagline span + span::before { content: "·"; margin: 0 .6em; color: var(--accent); }
+.tagline span { white-space: nowrap; display: inline-block; }
+.tagline span:not(:last-child)::after { content: "·"; margin: 0 .6em; color: var(--accent); }
 
 /* prekidač tech / osobno: smeđa "pilula" klizi između stranica */
 .switch {
@@ -178,38 +178,8 @@ section { margin-top: 64px; }
 .chips span.b { background: var(--accent-soft); border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
 
 /* hobiji */
-.feature {
-  position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center;
-  background-color: var(--kraft); color: var(--kraft-ink);
-  background-image: radial-gradient(rgba(43, 30, 21, .09) 1px, transparent 1px); background-size: 5px 5px;
-  border-radius: 10px; padding: 30px;
-}
-.feature .tag { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
-.feature h3 { font: 800 30px/1.1 var(--f-display); letter-spacing: -.02em; margin: 8px 0 10px; }
-.feature p { margin: 0 0 14px; }
-.leagues { display: flex; flex-wrap: wrap; gap: 6px; }
-.leagues span { font: 500 12px/1 var(--f-mono); background: rgba(250, 252, 254, .55); color: #2b1e15; padding: 6px 9px; border-radius: 4px; }
-.card-cards { position: relative; height: 220px; }
-.snap { position: absolute; z-index: 2; margin: 0; left: 12%; top: 6px; width: 76%; background: #fff; padding: 8px; box-shadow: 0 8px 20px rgba(43, 30, 21, .3); rotate: -2deg; transition: rotate .35s cubic-bezier(.2, .7, .2, 1); }
-.snap::before { content: ""; position: absolute; top: -11px; left: 50%; width: 70px; height: 20px; margin-left: -35px; background: color-mix(in oklab, var(--blue) 85%, transparent); rotate: 4deg; }
-.snap img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.feature:hover .snap { rotate: 0deg; }
-.ref-card { position: absolute; width: 92px; height: 128px; border-radius: 8px; box-shadow: 0 8px 18px rgba(43, 30, 21, .3); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
-.ref-card.y { background: #f2c230; left: 4%; top: 40px; transform: rotate(-14deg); }
-.ref-card.r { background: #d8452f; right: 4%; top: 30px; transform: rotate(12deg); }
-.feature:hover .ref-card.y { transform: rotate(-20deg) translate(-14px, -4px); }
-.feature:hover .ref-card.r { transform: rotate(16deg) translate(14px, -8px); }
 
-.hobbies { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 18px; align-items: start; }
-.hobby { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 20px; transition: transform .2s, border-color .2s; }
-.hobby:hover { transform: translateY(-3px); border-color: var(--accent); }
-.hobby h3 { font: 700 19px/1.2 var(--f-display); margin: 0 0 6px; }
-.hobby p { margin: 0; color: var(--muted); font-size: 15px; }
-.hobby-img { width: calc(100% + 40px); max-width: none; margin: -20px -20px 16px; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 25%; border-radius: 9px 9px 0 0; }
-.hobby { overflow: hidden; }
-.hobby .note { display: block; margin-top: 10px; font-size: 19px; }
 
-.todo { background: var(--blue-soft); border-bottom: 1px dashed var(--accent); padding: 0 3px; }
 
 /* jezici */
 .lang { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
@@ -247,6 +217,7 @@ footer.foot a:hover { color: var(--ink); }
 .hero .tagline { color: inherit; opacity: .75; }
 .hero .who { flex: 1 1 280px; min-width: 0; }
 .hero .who p { margin: 12px 0 0; max-width: 44ch; }
+.hero .who .tagline { max-width: none; }
 .now {
   background: var(--blue); color: #2b1e15; padding: 14px 18px 12px; transform: rotate(2deg);
   box-shadow: 0 6px 14px rgba(43, 30, 21, .2); font-size: 14px; line-height: 1.5;
@@ -284,7 +255,7 @@ footer.foot a:hover { color: var(--ink); }
 
 
 /* ---------- personal: nogometni teren umjesto bilježnice ---------- */
-:root { --stripe: rgba(169, 210, 240, .16); --pitch-line: rgba(139, 94, 60, .2); }
+:root { --stripe: rgba(169, 210, 240, .16); --pitch-line: rgba(139, 94, 60, .13); }
 :root[data-mode="dark"] { --stripe: rgba(169, 210, 240, .04); --pitch-line: rgba(169, 210, 240, .14); }
 body.pitch {
   background-image: repeating-linear-gradient(var(--bg) 0 96px, var(--stripe) 96px 192px);
@@ -304,8 +275,6 @@ body.pitch main, body.pitch .foot { position: relative; }
   .nav { gap: 14px; }
   .about-head { flex-direction: column; align-items: flex-start; gap: 26px; }
   .photo { width: 140px; }
-  .feature { grid-template-columns: 1fr; padding: 24px; }
-  .card-cards { height: 140px; }
   .hero { padding: 28px 22px; }
   .now { margin-left: 0; }
   .entry { grid-template-columns: 1fr; }
@@ -316,3 +285,39 @@ body.pitch main, body.pitch .foot { position: relative; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   @view-transition { navigation: none; }
 }
+
+/* sports: three equal cards, photos open in one panel below */
+.sports { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.sport { display: flex; flex-direction: column; min-width: 0; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: transform .2s, border-color .2s; }
+.sport:hover { transform: translateY(-3px); border-color: var(--accent); }
+.sport-cover { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.sport-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.sport h3 { font: 700 19px/1.2 var(--f-display); margin: 0 0 6px; }
+.sport p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+.sport .sport-meta { font: 500 11.5px/1.5 var(--f-mono); letter-spacing: .02em; }
+.sport-more { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: none; color: var(--accent); font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; border: 1px dashed currentColor; transition: background-color .2s; }
+.sport-more::after { content: "+"; font-size: 15px; transition: rotate .25s; }
+.sport-more[aria-expanded="true"] { background: var(--blue-soft); }
+.sport-more[aria-expanded="true"]::after { rotate: 45deg; }
+/* padel / tennis cover drawn in CSS: a court seen from above */
+.court { position: relative; background:
+  linear-gradient(var(--court-line, #fff), var(--court-line, #fff)) 50% 50% / 3px 100% no-repeat,
+  linear-gradient(var(--court-line, #fff), var(--court-line, #fff)) 50% 50% / 64% 3px no-repeat,
+  linear-gradient(90deg, transparent 18%, var(--court-line, #fff) 18% calc(18% + 3px), transparent 0 calc(82% - 3px), var(--court-line, #fff) 0 82%, transparent 0),
+  #9cc6e4; box-shadow: inset 0 0 0 12px #9cc6e4, inset 0 0 0 15px #fff; }
+.court .ball { position: absolute; left: 64%; top: 30%; width: 18px; height: 18px; border-radius: 50%; background: #d9e94a; box-shadow: 0 6px 10px rgba(43, 30, 21, .25); }
+.sport-sets { margin-top: 4px; }
+.sport-set { padding-top: 24px; }
+.js .sport-set:not(.open) { display: none; }
+.sport-set.open { animation: more-in .35s cubic-bezier(.2, .7, .2, 1); }
+@keyframes more-in { from { opacity: 0; translate: 0 -8px; } }
+@media (max-width: 720px) { .sports { grid-template-columns: 1fr; } .sport-cover { aspect-ratio: 16 / 9; } }
+@media (prefers-reduced-motion: reduce) { .sport-set.open { animation: none; } }
+.sport-meta span { white-space: nowrap; }
+.pol:not(:has(figcaption)) { padding-bottom: 26px; }
+/* language switch EN / HR */
+.langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--raised); font: 500 12px/1 var(--f-mono); overflow: hidden; }
+.langs a, .langs span { padding: 7px 9px; text-decoration: none; color: var(--muted); }
+.langs span { background: var(--blue-soft); color: var(--ink); }
+.langs a:hover { color: var(--ink); }
+@media (max-width: 480px) { .top .wrap { gap: 12px; } .nav { gap: 14px; } .theme span { display: none; } }

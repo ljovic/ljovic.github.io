@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lucia Jović</title>
-<meta name="description" content="Personal site of Lucia Jović: computer engineering, projects and sport.">
+<meta name="description" content="Personal site of Lucia Jović: computing, networks, projects and sport.">
 <script>
   // Set the theme before the page paints, so it never flashes the wrong colours.
   (function () {
@@ -19,6 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@400;500;600&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="alternate" hreflang="en" href="https://ljovic.github.io/index.html">
+<link rel="alternate" hreflang="hr" href="https://ljovic.github.io/hr/index.html">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -29,6 +31,7 @@
       <a href="index.html" aria-current="page">home</a>
       <a href="about.html">about</a>
     </nav>
+    <nav class="langs" aria-label="Language"><span aria-current="true">EN</span><a href="hr/index.html" hreflang="hr" lang="hr">HR</a></nav>
     <button class="theme" type="button"><i></i><span>dark</span></button>
   </div>
 </header>
@@ -36,39 +39,36 @@
 <main id="content">
   <div class="wrap">
     <div class="hero rise">
-      <div class="photo"><img src="img/lucia-tech.png" alt="Lucia Jović" width="250" height="250"></div>
+      <div class="photo"><img src="img/lucia.jpg" alt="Lucia Jović" width="500" height="500"></div>
       <div class="who">
         <h1>Lucia Jović</h1>
-        <p class="tagline"><span>computer engineering</span><span>football referee</span><span>Rijeka</span></p>
-        <p>Computer engineering student who loves the web, databases and any sport someone invites her to.</p>
+        <p class="tagline"><span>computer systems</span><span>football referee</span><span>Rijeka</span></p>
+        <p>Master's student in Computing who likes networks, Linux devices and any sport someone invites her to.</p>
       </div>
-      <div class="now"><span class="note">right now&hellip;</span><ul><li>finishing the 2nd year of my master's</li><li>refereeing: 4. NL NS Rijeka, 1. ŽNL and 2. ŽNL</li></ul></div>
+      <div class="now"><span class="note">right now&hellip;</span><ul><li>second year of my master's, Computer Systems</li><li>refereeing: 4. NL NS Rijeka, 1. ŽNL and 2. ŽNL</li></ul></div>
     </div>
 
     <div class="content">
       <section class="rise" style="--i:2">
         <div class="sec-title"><h2>Projects</h2></div>
         <div class="folders">
+          <div class="folder" data-tab="2025 · thesis"><h3>Blockchain anti-doping system</h3><p>Design and prototype of a blockchain-based anti-doping control system, with a simple GUI to try it out.</p><div class="meta">blockchain &middot; Linux (WSL) &middot; <a href="https://zir.nsk.hr/object/riteh:5013">thesis</a></div></div>
+          <div class="folder" data-tab="2024–26 · E-Glas"><h3>SENcastle</h3><p>Automatic Bluetooth headphone connection and infrared control from a tablet on a Raspberry Pi device.</p><div class="meta">Raspberry Pi &middot; Linux &middot; Python &middot; Bash</div></div>
+          <div class="folder" data-tab="2026 · HOPS"><h3>Network project</h3><p>A network designed in Cisco Packet Tracer and then built on physical network equipment, with basic firewall setup.</p><div class="meta">VLANs &middot; routing &middot; ACLs &middot; NAT</div></div>
           <div class="folder" data-tab="2023 · internship"><h3>Point-of-sale system</h3><p>A small POS system built during my internship at Login d.o.o.</p><div class="meta">HTML &middot; JavaScript</div></div>
-          <div class="folder" data-tab="2024 · internship"><h3>DigiLab team project</h3><p>From a given topic to analysis and a plan, with a team of interns at Erste Bank.</p><div class="meta">analysis &middot; Excel &middot; databases</div></div>
         </div>
       </section>
 
       <section class="rise" style="--i:3">
         <div class="sec-title"><h2>Sport</h2></div>
         <div class="polaroids">
-          <figure class="pol" style="--r:-3deg"><img src="img/yellow-card.jpg" alt="Lucia showing a yellow card" loading="lazy"><figcaption class="note">on the pitch</figcaption></figure>
-          <figure class="pol" style="--r:2deg"><img src="img/playing.jpg" alt="Lucia playing football" loading="lazy"><figcaption class="note">number 2</figcaption></figure>
-          <figure class="pol" style="--r:-1deg"><img src="img/ref-crew.jpg" alt="Lucia with fellow referees" loading="lazy"><figcaption class="note">the crew</figcaption></figure>
+          <figure class="pol" style="--r:-3deg"><img src="img/ref-crew.jpg" alt="Lucia with two fellow referees before a night match" loading="lazy"><figcaption class="note">refereeing</figcaption></figure>
+          <figure class="pol" style="--r:2deg"><img src="img/playing.jpg" alt="Lucia playing football" loading="lazy"><figcaption class="note">playing</figcaption></figure>
+          <figure class="pol" style="--r:-1deg"><img src="img/hike-trail.jpg" alt="Lucia with a backpack on a Velebit trail" loading="lazy" style="object-position:50% 50%"><figcaption class="note">hiking</figcaption></figure>
         </div>
         <a class="more" href="personal.html">more about sport &rarr;</a>
       </section>
 
-      <section class="rise" style="--i:4">
-        <div class="sec-title"><h2>About</h2></div>
-        <div class="lead"><p>Education, experience, skills, and everything outside of uni.</p></div>
-        <a class="more" href="about.html">read more &rarr;</a>
-      </section>
     </div>
   </div>
 </main>

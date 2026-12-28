@@ -167,7 +167,7 @@ section { margin-top: 64px; }
 .entry p, .entry ul { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
 .entry ul { list-style: none; padding: 0; }
 .entry li { position: relative; padding-left: 18px; }
-.entry li::before { content: "–"; position: absolute; left: 0; color: var(--faint); }
+.entry li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
 /* vještine */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
